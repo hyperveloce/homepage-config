@@ -1,0 +1,47 @@
+---
+- Quick:
+    - YouTube:
+        - icon: youtube.svg
+          href: https://youtube.com
+          description: Video
+
+    - TraktTV:
+        - icon: trakt.svg
+          href: https://trakt.tv
+          description: Media Tracker
+
+    - Proton Drive:
+        - icon: proton-drive.svg
+          href: https://drive.proton.me
+          description: Encrypted Storage
+
+    - Simple Login:
+        - icon: simplelogin.svg
+          href: https://app.simplelogin.io
+          description: Email Alias
+
+    - Mouse Sensitivity:
+        - icon: logitech-gaming.svg
+          href: https://www.mouse-sensitivity.com
+          description: Sensitivity Tool
+
+- Access:
+    - ChatGPT:
+        - icon: chatgpt.svg
+          href: https://chat.openai.com
+          description: AI Chat
+
+    - Tailscale:
+        - icon: tailscale.svg
+          href: https://login.tailscale.com/admin/machines
+          description: VPN Admin
+
+    - Cloudflare:
+        - icon: cloudflare.svg
+          href: https://dash.cloudflare.com
+          description: DNS & Tunnel
+
+    - Dashboard Icons:
+        - icon: github.svg
+          href: https://dashboardicons.com/icons
+          description: Icon Repository

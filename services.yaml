@@ -1,0 +1,262 @@
+---
+# ─── MEDIA ────────────────────────────────────────────────────────────────────
+- Media:
+    - Immich:
+        icon: immich.svg
+        href: "https://immich.core-dna.com"
+        description: Photos & Videos
+        server: kserver
+        container: immich_server
+        widget:
+          type: immich
+          url: http://immich_server:2283
+          key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+          version: 2
+
+    - Nextcloud:
+        icon: nextcloud.svg
+        href: "https://nextcloud.core-dna.com"
+        description: Files & Sync
+        server: kserver
+        container: nextcloud
+        widget:
+          type: nextcloud
+          url: http://nextcloud:80
+          username: "{{HOMEPAGE_VAR_NC_USER}}"
+          password: "{{HOMEPAGE_VAR_NC_PASS}}"
+
+    - Home Assistant:
+        icon: home-assistant.svg
+        href: "https://ha.core-dna.com"
+        description: Home Automation
+        server: kserver
+        container: homeassistant
+        widget:
+          type: homeassistant
+          url: http://homeassistant:8123
+          key: "{{HOMEPAGE_VAR_HA_API_KEY}}"
+          custom:
+            - state: sun.sun
+              name: Sun Status
+
+    - OpenWebUI:
+        icon: openai.svg
+        href: "https://openwebui.core-dna.com"
+        description: AI Chat
+        server: kserver
+        container: open-webui
+
+# ─── INFRASTRUCTURE ───────────────────────────────────────────────────────────
+- Infrastructure:
+    - Beszel:
+        icon: beszel.svg
+        href: "https://beszel.core-dna.com"
+        description: System Monitor
+        server: kserver
+        container: beszel
+        widget:
+          type: customapi
+          url: http://docker-socket-proxy:2375/info
+          mappings:
+            - field: ContainersRunning
+              label: Running
+              format: number
+            - field: ContainersStopped
+              label: Stopped
+              format: number
+            - field: Containers
+              label: Total
+              format: number
+            - field: Images
+              label: Images
+              format: number
+
+    - Dozzle:
+        icon: dozzle.svg
+        href: "https://dozzle.core-dna.com"
+        description: Container Logs
+        server: kserver
+        container: dozzle
+
+    - Glances:
+        icon: glances.svg
+        href: "https://glances.core-dna.com"
+        description: System Stats
+        server: kserver
+        container: glances
+
+    - Speedtest:
+        icon: speedtest-tracker.svg
+        href: "https://speedtest.core-dna.com"
+        description: Internet Speed
+        server: kserver
+        container: speedtest
+        widget:
+          type: speedtest
+          url: http://speedtest:80
+
+# ─── TOOLS ────────────────────────────────────────────────────────────────────
+- Tools:
+    - IT Tools:
+        icon: it-tools.svg
+        href: "https://ittools.core-dna.com"
+        description: Developer Utilities
+        server: kserver
+        container: it_tools
+
+    - PairDrop:
+        icon: files.svg
+        href: "https://pairdrop.core-dna.com"
+        description: Local File Share
+        server: kserver
+        container: pairdrop
+
+    - Syncthing:
+        icon: syncthing.svg
+        href: "https://syncthing.core-dna.com"
+        description: File Sync
+        server: kserver
+        container: syncthing
+
+    - PhpMyAdmin:
+        icon: phpmyadmin.svg
+        href: "https://phpmyadmin.core-dna.com"
+        description: Database Admin
+        server: kserver
+        container: phpmyadmin
+
+# ─── NETWORK ──────────────────────────────────────────────────────────────────
+- Network:
+    - Cloudflared:
+        icon: cloudflare.svg
+        href: https://dash.cloudflare.com
+        description: Cloudflare Tunnel
+        server: kserver
+        container: cloudflared
+
+    - Tailscale:
+        icon: tailscale.svg
+        href: https://login.tailscale.com/admin/machines
+        description: VPN & Remote Access
+
+    - ASUS Router:
+        icon: asus.svg
+        href: "http://192.168.50.1"
+        description: GT-AX6000 Router
+
+# ─── PI SERVER (offline — enable when back online) ────────────────────────────
+# - Tor Stack:
+#     - Transmission:
+#         icon: transmission.svg
+#         href: "http://192.168.50.200:9091"
+#         description: Download Manager
+#         server: pi-server
+#         container: transmission
+#         widget:
+#           type: transmission
+#           url: http://192.168.50.200:9091
+#           username: pi
+#           password: "{{HOMEPAGE_VAR_TRANSMISSION_PASS}}"
+#
+#     - Radarr:
+#         icon: radarr.svg
+#         href: "http://192.168.50.200:7878"
+#         description: Movie Library
+#         server: pi-server
+#         container: radarr
+#         widget:
+#           type: radarr
+#           url: http://192.168.50.200:7878
+#           key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+#
+#     - Sonarr:
+#         icon: sonarr.svg
+#         href: "http://192.168.50.200:8989"
+#         description: TV Library
+#         server: pi-server
+#         container: sonarr
+#         widget:
+#           type: sonarr
+#           url: http://192.168.50.200:8989
+#           key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+#
+#     - Prowlarr:
+#         icon: prowlarr.svg
+#         href: "http://192.168.50.200:9696"
+#         description: Indexer Manager
+#         server: pi-server
+#         container: prowlarr
+#         widget:
+#           type: prowlarr
+#           url: http://192.168.50.200:9696
+#           key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+#
+#     - Overseerr:
+#         icon: overseerr.svg
+#         href: "http://192.168.50.200:5055"
+#         description: Media Requests
+#         server: pi-server
+#         container: overseerr
+#         widget:
+#           type: overseerr
+#           url: http://192.168.50.200:5055
+#           key: "{{HOMEPAGE_VAR_OVERSEERR_KEY}}"
+
+# ─── KS RESOURCES (displayed via settings.yaml layout) ───────────────────────
+- "KS-Resources":
+    - Info:
+        widget:
+          type: glances
+          url: http://glances:61208
+          version: 4
+          metric: info
+
+    - Top Processes:
+        widget:
+          type: glances
+          url: http://glances:61208
+          version: 4
+          metric: process
+
+    - Network:
+        widget:
+          type: glances
+          url: http://glances:61208
+          version: 4
+          metric: network:eth0
+
+    - CPU Temp:
+        widget:
+          type: glances
+          url: http://glances:61208
+          version: 4
+          metric: "sensor:Core 0"
+# ─── PS RESOURCES (commented out until Pi is back online) ────────────────────
+# - "PS-Resources":
+#     - Info:
+#         widget:
+#           type: glances
+#           url: http://192.168.50.200:61208
+#           version: 4
+#           metric: info
+#
+#     - Top Processes:
+#         widget:
+#           type: glances
+#           url: http://192.168.50.200:61208
+#           version: 4
+#           metric: process
+#
+#     - Network:
+#         widget:
+#           type: glances
+#           url: http://192.168.50.200:61208
+#           version: 4
+#           metric: network:eth0
+#
+#     - CPU Temp:
+#         widget:
+#           type: glances
+#           url: http://192.168.50.200:61208
+#           version: 4
+#           metric: "sensor:cpu_thermal 0"

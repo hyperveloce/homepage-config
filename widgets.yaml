@@ -1,0 +1,63 @@
+---
+# ─── TOP BAR ──────────────────────────────────────────────────────────────────
+- logo:
+    icon: linuxserver-io.svg
+  position: top
+
+- datetime:
+    text_size: xs
+    format:
+      dateStyle: short
+      timeStyle: short
+      hour12: true
+      timeZone: "Australia/Melbourne"
+  position: top
+
+- openmeteo:
+    label: Altona, AU
+    latitude: -37.8679
+    longitude: 144.8279
+    timezone: Australia/Melbourne
+    units: metric
+    cache: 10
+  position: top
+
+# ─── BOTTOM: KSERVER RESOURCES ────────────────────────────────────────────────
+- glances:
+    url: http://glances:61208
+    href: https://glances.core-dna.com
+    version: 4
+    cpu: true
+    mem: true
+    free: true
+    cputemp: true
+    uptime: true
+    disk: /
+    label: kserver - HP ProDesk
+  position: bottom
+  alignment: left
+
+# ─── PI SERVER (commented out until back online) ──────────────────────────────
+# - glances:
+#     url: http://192.168.50.200:61208
+#     href: http://192.168.50.200:61208
+#     version: 4
+#     cpu: true
+#     mem: true
+#     free: true
+#     cputemp: true
+#     uptime: true
+#     disk: /
+#     label: piserver - Raspberry Pi
+#   position: bottom
+#   alignment: left
+
+# ─── MAIN: DISK RESOURCES ─────────────────────────────────────────────────────
+- resources:
+    disk:
+      - /home/kanasu
+      - /srv/data
+      - /mnt/asus/kserver_backup
+    units: metric
+  position: main
+  alignment: right

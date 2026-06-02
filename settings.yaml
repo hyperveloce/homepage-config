@@ -1,0 +1,73 @@
+---
+logLevel: info
+title: core-dna Homepage
+headerStyle: underlined
+
+background:
+  # Random background — refreshes each load
+  image: https://picsum.photos/1920/1440
+  # Fixed alternative — uncomment to use instead:
+  # image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80
+  blur: md
+  saturate: 50
+  brightness: 50
+  opacity: 60
+
+theme: dark
+color: slate
+showStats: true
+useEqualHeights: true
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: true
+  showSearchSuggestions: true
+  hideVisitURL: true
+
+hideVersion: false
+
+layout:
+  Quick:
+    header: false
+    style: column
+
+  Access:
+    header: false
+    style: column
+
+  Media:
+    header: true
+    style: row
+    columns: 4
+
+  Infrastructure:
+    header: true
+    style: row
+    columns: 4
+
+  Tools:
+    header: true
+    style: row
+    columns: 4
+
+  Network:
+    header: true
+    style: row
+    columns: 4
+
+  "KS-Resources":
+    header: true
+    style: row
+    columns: 4
+
+  # Uncomment when Pi is back online
+  # "PS-Resources":
+  #   header: true
+  #   style: row
+  #   columns: 4
+
+  # Uncomment when Pi is back online
+  # "Tor Stack":
+  #   header: true
+  #   style: row
+  #   columns: 4
